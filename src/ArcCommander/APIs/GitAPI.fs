@@ -118,7 +118,12 @@ module GitAPI =
 
                     // Track files larger than the git lfs threshold with git lfs. If no threshold is set, track no files with git lfs
                     match gitLfsThreshold with
-                    | Some thr when size > thr -> trackWithLFS file
+                    | Some thr when size > thr ->
+                        let relativePath = System.IO.Path.GetRelativePath(repoDir, file).Replace("\\", "/")
+                        if GitHelper.isIgnored repoDir relativePath then
+                            log.Trace($"Skipping ignored file \"{relativePath}\"")
+                        else
+                            trackWithLFS file
                     | _ -> () //trackWithAdd file
             )
 
