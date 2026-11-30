@@ -63,6 +63,29 @@ module GitHelper =
         
         executeGitCommandWithResponse repoDir command |> ignore
 
+    /// Returns whether Git considers a repository relative path ignored.
+    let isIgnored (repoDir : string) (path : string) =
+        let procStartInfo = 
+            ProcessStartInfo(
+                WorkingDirectory = repoDir,
+                UseShellExecute = false,
+                FileName = "git"
+            )
+
+        procStartInfo.ArgumentList.Add("check-ignore")
+        procStartInfo.ArgumentList.Add("--quiet")
+        procStartInfo.ArgumentList.Add("--")
+        procStartInfo.ArgumentList.Add(path)
+
+        use p = new Process(StartInfo = procStartInfo)
+        p.Start() |> ignore
+        p.WaitForExit()
+
+        match p.ExitCode with
+        | 0 -> true // file is ignored
+        | 1 -> false // File is not ignored
+        | exitCode -> failwith $"git check-ignore failed with exit code {exitCode} for path '{path}'."
+
     let formatRepoString username pass (url : string) = 
         let comb = username + ":" + pass + "@"
         url.Replace("https://","https://" + comb)
