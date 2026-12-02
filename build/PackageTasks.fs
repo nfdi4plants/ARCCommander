@@ -51,6 +51,7 @@ let publishBinaryInPath (path : string) (version : string) (versionSuffix : stri
                 OutputPath = Some path
                 MSBuildParams = {
                     standardParams with
+                        DisableInternalBinLog = true
                         Properties = [
                             "VersionPrefix", version
                             if versionSuffix.IsSome then "VersionSuffix", versionSuffix.Value
