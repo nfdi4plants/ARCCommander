@@ -1,26 +1,4 @@
-﻿### 3.0.0+67ff870 (Released 2026-12-2)
-* Additions:
-    * [[#a8cdb8a](https://github.com/nfdi4plants/arcCommander/commit/a8cdb8a1fad5988f5a0d709043ed8701eb0d00d3)] Added filter for ignored files
-    * [[#9971644](https://github.com/nfdi4plants/arcCommander/commit/9971644d75c2e56201785cbb8bb76a17d3700132)] Changes to GitHelper functions
-    * [[#19e9831](https://github.com/nfdi4plants/arcCommander/commit/19e98311aca50efb44b2b1163b4831ca412e7d7f)] ci: trigger fresh workflow run
-    * [[#73172c6](https://github.com/nfdi4plants/arcCommander/commit/73172c6fb5e62be8539f7823644aafb8d973d92d)] Requested changes from reviewer
-    * [[#58c009f](https://github.com/nfdi4plants/arcCommander/commit/58c009f534bf67965f37c7ca5836c1453ab592e2)] Updated Tests that caused errors on MacOS
-    * [[#42a7f94](https://github.com/nfdi4plants/arcCommander/commit/42a7f949ee3a93f0fbcec39c73e370c7097dd23f)] Updated test
-    * [[#4142df3](https://github.com/nfdi4plants/arcCommander/commit/4142df318f1319dd7dbf7d1afea61d81fd9e522f)] Updated Sdk Version and tests
-    * [[#1722735](https://github.com/nfdi4plants/arcCommander/commit/172273584524d3269ed43aabd4983a605a5e58cf)] Migrate ARCCommander to ARCtrl 3.1.0
-    * [[#8854028](https://github.com/nfdi4plants/arcCommander/commit/88540283bf8d9a15842f783be964440ed0c309da)] adjust lfs threshold in default configs
-    * [[#60d05aa](https://github.com/nfdi4plants/arcCommander/commit/60d05aa4c7a848262bf3a5099f358043f6a717e8)] small change to arc get helptext according to PR comment
-    * [[#4c28b49](https://github.com/nfdi4plants/arcCommander/commit/4c28b497adbdefdc8f4e8ce5d4b3b30aeea3fc8d)] change arc get so that downloading lfs files is not the default behaviour
-    * [[#fc84700](https://github.com/nfdi4plants/arcCommander/commit/fc847004bc88a5e7df13905b44b91cf1bbe3271f)] add assay and study rename tests
-    * [[#3ddb85f](https://github.com/nfdi4plants/arcCommander/commit/3ddb85ff275a6035a8ac6ce9b625503421244dc0)] add assay and  study rename functionality
-    * [[#7b24b49](https://github.com/nfdi4plants/arcCommander/commit/7b24b4963845063a91506af803ff1a3709a8cd7e)] update testworkflow to base image dotnet 8.0
-    * [[#a7e7748](https://github.com/nfdi4plants/arcCommander/commit/a7e774851f7c21f7411e61f2b518c9bafe453064)] update ARCtrl version to 2.5.1
-    * [[#11d450b](https://github.com/nfdi4plants/arcCommander/commit/11d450b9c2fe6c1c2040095bbb1ac556356e5368)] Update Link to ARCCommander docs
-    * [[#583ac15](https://github.com/nfdi4plants/arcCommander/commit/583ac15d1ea87c4a62862eed901fd80b2977cfd3)] bump to 2.0.0-preview.1
-* Bugfixes:
-    * [[#8358432](https://github.com/nfdi4plants/arcCommander/commit/8358432ff3f45f8a288ad3900a4f9800acf49632)] small fix to assay object initialization
-
-### 2.0.0+823aca1 (Released 2024-7-21)
+﻿### 2.0.0+823aca1 (Released 2024-7-21)
 * Additions:
     * [[#c3c638c](https://github.com/nfdi4plants/arcCommander/commit/c3c638c2f6e1bef6a83313989d64364ae687b0d6)] finish up transition to ARCtrl 2.0.0
     * [[#f5f2db9](https://github.com/nfdi4plants/arcCommander/commit/f5f2db9f7e84467e0f348e9dea15d6fcd9333aef)] update study API for ARCtrl 2.0.0
