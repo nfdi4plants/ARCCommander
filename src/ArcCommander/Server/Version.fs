@@ -3,11 +3,11 @@ namespace System
 open System.Reflection
 
 [<assembly: AssemblyTitleAttribute("ArcCommander")>]
-[<assembly: AssemblyVersionAttribute("2.0.0")>]
-[<assembly: AssemblyMetadataAttribute("ReleaseDate","7/21/2024")>]
+[<assembly: AssemblyVersionAttribute("3.0.0")>]
+[<assembly: AssemblyMetadataAttribute("ReleaseDate","12/2/2026")>]
 do ()
 
 module internal AssemblyVersionInformation =
     let [<Literal>] AssemblyTitle = "ArcCommander"
-    let [<Literal>] AssemblyVersion = "2.0.0"
-    let [<Literal>] AssemblyMetadata_ReleaseDate = "7/21/2024"
+    let [<Literal>] AssemblyVersion = "3.0.0"
+    let [<Literal>] AssemblyMetadata_ReleaseDate = "12/2/2026"
