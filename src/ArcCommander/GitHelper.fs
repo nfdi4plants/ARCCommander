@@ -161,22 +161,40 @@ module GitHelper =
     let push dir =
         executeGitCommand dir "push"
 
+    /// Removes the HTTPS scheme and trailing slashes from a credential host.
+    let normalizeCredentialHost (host : string) =
+        host
+            .Replace("https://", "")
+            .TrimEnd('/')
+
+    /// Returns the Git credential helper command for an operating system.
+    let credentialHelperCommand (platform : OSPlatform) =
+        if platform = OSPlatform.Windows then "credential approve"
+        elif platform = OSPlatform.OSX then "credential-osxkeychain store"
+        elif platform = OSPlatform.Linux then "credential approve"
+        else "credential approve"
+
     /// Stores git credentials to a git host using the git credential interface
     let storeCredentials (log : NLog.Logger) (host : string) username password =
 
         log.Info($"INFO: Start git credential storing")
 
         let protocol = "https"
-        let host = host.Replace($"{protocol}://","")
+        let host =
+            host
+            |> normalizeCredentialHost
         let path = $"git:{protocol}://{host}"
     
-        let command = 
-            if RuntimeInformation.IsOSPlatform(OSPlatform.Windows) then "credential approve"
-            elif RuntimeInformation.IsOSPlatform(OSPlatform.OSX) then "credential-osxkeychain store"
-            elif RuntimeInformation.IsOSPlatform(OSPlatform.Linux) then "credential approve"
+        let command =
+            if RuntimeInformation.IsOSPlatform(OSPlatform.Windows) then
+                credentialHelperCommand OSPlatform.Windows
+            elif RuntimeInformation.IsOSPlatform(OSPlatform.OSX) then
+                credentialHelperCommand OSPlatform.OSX
+            elif RuntimeInformation.IsOSPlatform(OSPlatform.Linux) then
+                credentialHelperCommand OSPlatform.Linux
             else 
                 log.Error($"Could not determine OS for selecting the git credential manager. Trying standard command.")
-                "credential approve"
+                credentialHelperCommand (OSPlatform.Create("Unknown"))
 
         let procStartInfo = 
             ProcessStartInfo(
